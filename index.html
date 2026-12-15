@@ -1,0 +1,916 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-LKPD Pertemuan 3: Perkalian Bentuk Aljabar & Penerapannya (CRT & Diferensiasi) - SMP VII</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-purple-950 via-purple-900 to-indigo-900 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-400 text-purple-950 p-2.5 rounded-xl shadow-md">
+                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider bg-purple-800 text-amber-300 px-2.5 py-0.5 rounded-full border border-purple-600">Pertemuan 3 • 2 JP</span>
+                        <span class="text-xs text-purple-200 hidden sm:inline">CRT & Pembelajaran Berdiferensiasi</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight mt-0.5">E-LKPD 3: Perkalian Bentuk Aljabar & Penerapannya</h1>
+                </div>
+            </div>
+
+            <button onclick="toggleIdentityModal()" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 px-4 py-2 rounded-xl text-sm font-medium transition">
+                <i data-lucide="users" class="w-4 h-4 text-amber-300"></i>
+                <span id="headerGroupDisplay">Isi Identitas Kelompok</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6">
+        
+        <!-- Banner Tujuan & Petunjuk -->
+        <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 mb-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Konteks Seni Pertunjukan Tradisional Nusantara</h2>
+                    <p class="text-sm text-slate-600 mt-1">Pilih <b>Konteks Budaya</b> dan <b>Tingkat Kesiapan Belajar</b> (Rendah, Sedang, Tinggi) sesuai hasil asesmen diagnostik.</p>
+                </div>
+                <div class="bg-purple-50/70 p-3.5 rounded-xl border border-purple-100 lg:max-w-md text-xs text-slate-700">
+                    <p class="font-bold text-purple-950 mb-1 flex items-center gap-1.5">
+                        <i data-lucide="target" class="w-4 h-4 text-purple-600"></i> Tujuan Pembelajaran:
+                    </p>
+                    <ul class="list-disc list-inside space-y-1 text-slate-600">
+                        <li>Menggunakan sifat distributif untuk mengalikan bilangan dengan bentuk aljabar.</li>
+                        <li>Menerapkan seluruh operasi bentuk aljabar dalam menyelesaikan masalah kontekstual budaya.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-start gap-2.5 text-xs sm:text-sm text-amber-950 bg-amber-50 p-3 rounded-xl border border-amber-200/80">
+                <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                <p><b>Petunjuk:</b> Gunakan <b>Sifat Distributif</b> (<span class="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-300">a(b + c) = ab + ac</span>). Pastikan bilangan pengali dikalikan dengan <b>setiap suku</b> di dalam tanda kurung!</p>
+            </div>
+        </section>
+
+        <!-- Pemisah 1: Pilih 3 Konteks Budaya -->
+        <section class="mb-5">
+            <h3 class="text-xs sm:text-sm font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5 mb-2.5">
+                <i data-lucide="globe-2" class="w-4 h-4 text-purple-600"></i>
+                Langkah 1 — Pilih Konteks Budaya (3 E-LKPD Budaya):
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="cultureTabsGrid"></div>
+        </section>
+
+        <!-- Pemisah 2: Pilih 3 Tingkat Kesulitan (Diferensiasi) -->
+        <section class="mb-6">
+            <h3 class="text-xs sm:text-sm font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5 mb-2.5">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 text-purple-600"></i>
+                Langkah 2 — Pilih Tingkat Kesulitan (Diferensiasi Kesiapan Belajar):
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="levelTabsGrid"></div>
+        </section>
+
+        <!-- Area Lembar Kerja Aktif -->
+        <section id="workspaceArea"></section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-5 mt-12 border-t border-slate-800 text-xs">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <p class="font-semibold text-slate-200">E-LKPD Pertemuan 3 • Bentuk Aljabar SMP Kelas VII</p>
+            <p>Kelompok 4 • Pendidikan Matematika UMRAH (2026/2027)</p>
+        </div>
+    </footer>
+
+    <!-- Modal Identitas -->
+    <div id="identityModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                    <i data-lucide="id-card" class="w-5 h-5 text-purple-600"></i> Identitas Kelompok
+                </h3>
+                <button onclick="toggleIdentityModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-4 mt-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nama Kelompok</label>
+                    <input type="text" id="inputGroupName" placeholder="Contoh: Kelompok 1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Kelas</label>
+                    <input type="text" id="inputClassName" value="VII SMP" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Anggota Kelompok</label>
+                    <textarea id="inputMembers" rows="3" placeholder="1. Nama Siswa 1&#10;2. Nama Siswa 2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end gap-2">
+                <button onclick="toggleIdentityModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+                <button onclick="saveIdentity()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-purple-600 hover:bg-purple-700 text-white">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 border border-slate-700 text-sm">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toastMessage">Tersimpan!</span>
+        </div>
+    </div>
+
+    <script>
+        const culturesData = [
+            {
+                id: "melayu",
+                code: "Konteks 1",
+                region: "Kepulauan Riau (Melayu)",
+                topic: "Tari Zapin",
+                icon: "💃",
+                culturalNote: "Tari Zapin adalah seni pertunjukan tari tradisional masyarakat Melayu Kepulauan Riau yang diiringi alat musik gambus dan marwas, mencerminkan nilai edukasi dan kesantunan.",
+                levels: {
+                    rendah: {
+                        label: "Tingkat Rendah (C2–C3)",
+                        desc: "Perkalian suku tunggal & sifat distributif dasar",
+                        questions: [
+                            {
+                                id: "p3_m_r1",
+                                text: "1) Sanggar Tari Zapin membuat kostum. Setiap penari memerlukan <b>x</b> meter kain, dan terdapat 5 penari. Tuliskan bentuk aljabar total kain yang diperlukan.",
+                                placeholder: "Tuliskan bentuk aljabar di sini...",
+                                hint: "5 penari × x meter = 5x",
+                                checkType: "expr",
+                                expectedExpr: ["5x"],
+                                keyAnswer: "5 × x = 5x meter."
+                            },
+                            {
+                                id: "p3_m_r2",
+                                text: "2) Pada kostum lain, setiap penari memerlukan <b>(x + 2)</b> meter kain. Untuk 4 penari, tuliskan bentuk aljabar total kain yang diperlukan, lalu sederhanakan menggunakan sifat distributif.",
+                                placeholder: "Tuliskan bentuk aljabar dan hasil sifat distributifnya...",
+                                hint: "4(x + 2) = 4 × x + 4 × 2",
+                                checkType: "expr",
+                                expectedExpr: ["4x+8", "8+4x"],
+                                keyAnswer: "4(x + 2) = 4 × x + 4 × 2 = 4x + 8 meter."
+                            },
+                            {
+                                id: "p3_m_r3",
+                                text: "3) Jika x = 3, berapa meter total kain pada soal nomor 2?",
+                                placeholder: "Tuliskan langkah perhitungan dan hasil akhirnya...",
+                                hint: "4(3) + 8 = 12 + 8",
+                                checkType: "number",
+                                expectedNumber: 20,
+                                keyAnswer: "x = 3, maka 4(3) + 8 = 12 + 8 = 20 meter (cek: 4(3 + 2) = 20)."
+                            }
+                        ]
+                    },
+                    sedang: {
+                        label: "Tingkat Sedang (C2–C4)",
+                        desc: "Sifat distributif & kombinasi penjumlahan aljabar",
+                        questions: [
+                            {
+                                id: "p3_m_s1",
+                                text: "1) Tiket pertunjukan Tari Zapin berharga <b>Rp(k + 5.000)</b> per orang. Sebuah keluarga membeli 6 tiket. Tuliskan bentuk aljabar total harga tiket, sederhanakan, lalu hitung nilainya jika k = 15.000.",
+                                placeholder: "Tuliskan bentuk sederhana dan hasil nilainya...",
+                                hint: "6(k + 5.000) = 6k + 30.000. Substitusi k = 15.000.",
+                                checkType: "keywords",
+                                expectedKeywords: ["6k+30000", "120000"],
+                                keyAnswer: "6(k + 5.000) = 6k + 30.000. Untuk k = 15.000: 6(15.000) + 30.000 = 90.000 + 30.000 = Rp120.000."
+                            },
+                            {
+                                id: "p3_m_s2",
+                                text: "2) Biaya rias setiap penari adalah <b>Rp(3m − 2)</b> ribu setelah mendapat potongan harga. Untuk 5 penari, tuliskan bentuk aljabar total biaya rias dan sederhanakan.",
+                                placeholder: "Tuliskan bentuk aljabar total biaya rias yang sudah disederhanakan...",
+                                hint: "5(3m - 2) = 5 × 3m - 5 × 2",
+                                checkType: "expr",
+                                expectedExpr: ["15m-10"],
+                                keyAnswer: "5(3m − 2) = 15m − 10 (ribu rupiah)."
+                            },
+                            {
+                                id: "p3_m_s3",
+                                text: "3) Setiap penari kelompok A memerlukan <b>(3x + 4)</b> meter kain dan setiap penari kelompok B memerlukan <b>(x − 1)</b> meter kain. Tentukan total kain untuk 2 penari kelompok A dan 3 penari kelompok B dalam bentuk paling sederhana.",
+                                placeholder: "Tuliskan langkah dan bentuk aljabar paling sederhana...",
+                                hint: "2(3x + 4) + 3(x - 1) = 6x + 8 + 3x - 3",
+                                checkType: "expr",
+                                expectedExpr: ["9x+5", "5+9x"],
+                                keyAnswer: "2(3x + 4) + 3(x − 1) = 6x + 8 + 3x − 3 = 9x + 5 meter."
+                            }
+                        ]
+                    },
+                    tinggi: {
+                        label: "Tingkat Tinggi (C3–C4)",
+                        desc: "Luas & keliling panggung, koreksi kesalahan, & kreasi soal",
+                        questions: [
+                            {
+                                id: "p3_m_t1",
+                                text: "1) Panggung Tari Zapin berbentuk persegi panjang dengan panjang <b>(2x + 3)</b> meter dan lebar <b>4</b> meter. Tentukan (a) luas panggung dan (b) keliling panggung dalam bentuk aljabar paling sederhana, lalu hitung keduanya jika x = 5.",
+                                placeholder: "Tuliskan bentuk aljabar dan nilai luas serta keliling panggung...",
+                                hint: "Luas = 4(2x + 3); Keliling = 2[(2x + 3) + 4]",
+                                checkType: "keywords",
+                                expectedKeywords: ["8x+12", "4x+14", "52", "34"],
+                                keyAnswer: "(a) Luas = 4(2x + 3) = 8x + 12 m². (b) Keliling = 2[(2x + 3) + 4] = 2(2x + 7) = 4x + 14 m. Untuk x = 5: luas = 8(5) + 12 = 52 m² dan keliling = 4(5) + 14 = 34 m."
+                            },
+                            {
+                                id: "p3_m_t2",
+                                text: "2) Seorang panitia menyatakan <b>3(2x − 4) = 6x − 4</b>. Uji pernyataan tersebut dengan x = 2, lalu perbaiki jika salah.",
+                                placeholder: "Tuliskan hasil pengujian x = 2 dan perbaikan yang benar...",
+                                hint: "Suku -4 di dalam kurung juga harus dikalikan 3.",
+                                checkType: "keywords",
+                                expectedKeywords: ["6x-12"],
+                                keyAnswer: "Untuk x = 2: 3(2x − 4) = 3(0) = 0, sedangkan 6x − 4 = 8. Hasilnya berbeda sehingga pernyataan salah. Perbaikan: 3(2x − 4) = 6x − 12 (suku −4 juga harus dikalikan 3)."
+                            },
+                            {
+                                id: "p3_m_t3",
+                                text: "3) Susun satu soal cerita tentang Tari Zapin yang melibatkan perkalian bentuk aljabar dan penjumlahan atau pengurangan bentuk aljabar. Sertakan model, penyelesaian, dan interpretasi hasilnya.",
+                                placeholder: "Tuliskan soal cerita buatan kelompokmu beserta penyelesaian lengkap...",
+                                hint: "Misalkan kebutuhan kain untuk beberapa penari ditambah kain selendang.",
+                                checkType: "open",
+                                keyAnswer: "Contoh: Sanggar membuat 3 kostum yang masing-masing memerlukan (2x + 1) meter kain dan 4 selendang yang masing-masing memerlukan x meter kain. Total = 3(2x + 1) + 4x = 6x + 3 + 4x = 10x + 3 meter. Jika x = 2, total kain = 23 meter."
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                id: "jawa",
+                code: "Konteks 2",
+                region: "Jawa Tengah (Jawa)",
+                topic: "Wayang Kulit",
+                icon: "🎭",
+                culturalNote: "Wayang Kulit merupakan seni teater bayangan tradisional Jawa Tengah yang dimainkan seorang Dalang dengan iringan gamelan dan sarat pesan filosofis.",
+                levels: {
+                    rendah: {
+                        label: "Tingkat Rendah (C2–C3)",
+                        desc: "Perkalian suku tunggal & sifat distributif dasar",
+                        questions: [
+                            {
+                                id: "p3_j_r1",
+                                text: "1) Setiap kotak wayang kulit milik seorang dalang berisi <b>w</b> tokoh wayang. Dalang tersebut memiliki 6 kotak. Tuliskan bentuk aljabar total tokoh wayang yang dimilikinya.",
+                                placeholder: "Tuliskan bentuk aljabar di sini...",
+                                hint: "6 kotak × w tokoh = 6w",
+                                checkType: "expr",
+                                expectedExpr: ["6w"],
+                                keyAnswer: "6 × w = 6w tokoh."
+                            },
+                            {
+                                id: "p3_j_r2",
+                                text: "2) Di sebuah sanggar, setiap kotak berisi <b>(w + 3)</b> tokoh wayang dan terdapat 5 kotak. Tuliskan bentuk aljabar total tokoh wayang di sanggar tersebut, lalu sederhanakan menggunakan sifat distributif.",
+                                placeholder: "Tuliskan bentuk aljabar dan hasil sifat distributifnya...",
+                                hint: "5(w + 3) = 5 × w + 5 × 3",
+                                checkType: "expr",
+                                expectedExpr: ["5w+15", "15+5w"],
+                                keyAnswer: "5(w + 3) = 5 × w + 5 × 3 = 5w + 15 tokoh."
+                            },
+                            {
+                                id: "p3_j_r3",
+                                text: "3) Jika w = 6, berapa total tokoh wayang pada soal nomor 2?",
+                                placeholder: "Tuliskan langkah perhitungan dan hasil akhirnya...",
+                                hint: "5(6) + 15 = 30 + 15",
+                                checkType: "number",
+                                expectedNumber: 45,
+                                keyAnswer: "w = 6, maka 5(6) + 15 = 30 + 15 = 45 tokoh (cek: 5(6 + 3) = 45)."
+                            }
+                        ]
+                    },
+                    sedang: {
+                        label: "Tingkat Sedang (C2–C4)",
+                        desc: "Sifat distributif & kombinasi pengurangan aljabar",
+                        questions: [
+                            {
+                                id: "p3_j_s1",
+                                text: "1) Tiket pelajar pertunjukan Wayang Kulit berharga <b>Rp(t − 2.000)</b>. Sebanyak 8 siswa membeli tiket. Tuliskan bentuk aljabar total harga tiket, sederhanakan, lalu hitung nilainya jika t = 10.000.",
+                                placeholder: "Tuliskan bentuk sederhana dan hasil nilainya...",
+                                hint: "8(t - 2.000) = 8t - 16.000. Substitusi t = 10.000.",
+                                checkType: "keywords",
+                                expectedKeywords: ["8t-16000", "64000"],
+                                keyAnswer: "8(t − 2.000) = 8t − 16.000. Untuk t = 10.000: 8(10.000) − 16.000 = 80.000 − 16.000 = Rp64.000."
+                            },
+                            {
+                                id: "p3_j_s2",
+                                text: "2) Setiap tokoh wayang membutuhkan <b>(4a + 2)</b> gram cat. Tuliskan bentuk aljabar kebutuhan cat untuk 3 tokoh dan sederhanakan, lalu hitung nilainya jika a = 5.",
+                                placeholder: "Tuliskan bentuk sederhana dan hasil nilainya...",
+                                hint: "3(4a + 2) = 12a + 6. Hitung 12(5) + 6.",
+                                checkType: "keywords",
+                                expectedKeywords: ["12a+6", "66"],
+                                keyAnswer: "3(4a + 2) = 12a + 6 gram. Untuk a = 5: 12(5) + 6 = 66 gram."
+                            },
+                            {
+                                id: "p3_j_s3",
+                                text: "3) Sederhanakan <b>4(2m + 3) − 2(m − 5)</b>.",
+                                placeholder: "Tuliskan hasil penyederhanaan di sini...",
+                                hint: "8m + 12 - 2m + 10",
+                                checkType: "expr",
+                                expectedExpr: ["6m+22", "22+6m"],
+                                keyAnswer: "4(2m + 3) − 2(m − 5) = 8m + 12 − 2m + 10 = 6m + 22."
+                            }
+                        ]
+                    },
+                    tinggi: {
+                        label: "Tingkat Tinggi (C3–C4)",
+                        desc: "Operasi campuran kontekstual, koreksi kesalahan, & geometri",
+                        questions: [
+                            {
+                                id: "p3_j_t1",
+                                text: "1) Sebuah sanggar memiliki 4 kotak wayang yang masing-masing berisi <b>(2x + 3)</b> tokoh. Sanggar tersebut menghibahkan 2 kotak yang masing-masing berisi <b>(x + 1)</b> tokoh kepada sebuah sekolah. Tentukan sisa tokoh wayang dalam bentuk aljabar paling sederhana, lalu hitung nilainya jika x = 5.",
+                                placeholder: "Tuliskan bentuk aljabar sisa dan hasil nilainya...",
+                                hint: "4(2x + 3) - 2(x + 1) = 8x + 12 - 2x - 2",
+                                checkType: "keywords",
+                                expectedKeywords: ["6x+10", "40"],
+                                keyAnswer: "Sisa = 4(2x + 3) − 2(x + 1) = 8x + 12 − 2x − 2 = 6x + 10 tokoh. Untuk x = 5: 6(5) + 10 = 40 tokoh."
+                            },
+                            {
+                                id: "p3_j_t2",
+                                text: "2) Rina menyatakan <b>5(2a − 3) − 2(a − 4) = 8a − 23</b>. Periksa pernyataan Rina, tunjukkan letak kesalahannya, lalu perbaiki.",
+                                placeholder: "Tuliskan letak kesalahan Rina dan perbaikan yang benar...",
+                                hint: "Ingat: -2 × (-4) = +8.",
+                                checkType: "keywords",
+                                expectedKeywords: ["8a-7", "+8"],
+                                keyAnswer: "Kesalahan Rina: −2 × (−4) = +8, tetapi Rina menulis −8. Penyelesaian benar: 10a − 15 − 2a + 8 = 8a − 7."
+                            },
+                            {
+                                id: "p3_j_t3",
+                                text: "3) Panggung Wayang Kulit berbentuk persegi panjang dengan panjang <b>(3x + 2)</b> meter dan lebar <b>6</b> meter. Tentukan luas dan keliling panggung dalam bentuk aljabar paling sederhana, lalu hitung keduanya jika x = 4.",
+                                placeholder: "Tuliskan bentuk aljabar dan nilai luas serta keliling panggung...",
+                                hint: "Luas = 6(3x + 2); Keliling = 2[(3x + 2) + 6]",
+                                checkType: "keywords",
+                                expectedKeywords: ["18x+12", "6x+16", "84", "40"],
+                                keyAnswer: "Luas = 6(3x + 2) = 18x + 12 m²; keliling = 2[(3x + 2) + 6] = 2(3x + 8) = 6x + 16 m. Untuk x = 4: luas = 18(4) + 12 = 84 m² dan keliling = 6(4) + 16 = 40 m."
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                id: "minang",
+                code: "Konteks 3",
+                region: "Sumatera Barat (Minang)",
+                topic: "Tari Piring",
+                icon: "🍽️",
+                culturalNote: "Tari Piring adalah tarian tradisional Minangkabau yang menampilkan gerakan lincah penari sambil mengayunkan piring di kedua telapak tangan tanpa terjatuh.",
+                levels: {
+                    rendah: {
+                        label: "Tingkat Rendah (C2–C3)",
+                        desc: "Perkalian suku tunggal & sifat distributif dasar",
+                        questions: [
+                            {
+                                id: "p3_mn_r1",
+                                text: "1) Dalam pertunjukan Tari Piring, setiap penari menggunakan <b>p</b> buah piring. Terdapat 7 penari. Tuliskan bentuk aljabar total piring yang digunakan.",
+                                placeholder: "Tuliskan bentuk aljabar di sini...",
+                                hint: "7 penari × p piring = 7p",
+                                checkType: "expr",
+                                expectedExpr: ["7p"],
+                                keyAnswer: "7 × p = 7p piring."
+                            },
+                            {
+                                id: "p3_mn_r2",
+                                text: "2) Pada pertunjukan lain, setiap penari membawa <b>(p + 2)</b> piring dan terdapat 6 penari. Tuliskan bentuk aljabar total piring, lalu sederhanakan menggunakan sifat distributif.",
+                                placeholder: "Tuliskan bentuk aljabar dan hasil sifat distributifnya...",
+                                hint: "6(p + 2) = 6 × p + 6 × 2",
+                                checkType: "expr",
+                                expectedExpr: ["6p+12", "12+6p"],
+                                keyAnswer: "6(p + 2) = 6 × p + 6 × 2 = 6p + 12 piring."
+                            },
+                            {
+                                id: "p3_mn_r3",
+                                text: "3) Jika p = 3, berapa total piring pada soal nomor 2?",
+                                placeholder: "Tuliskan langkah perhitungan dan hasil akhirnya...",
+                                hint: "6(3) + 12 = 18 + 12",
+                                checkType: "number",
+                                expectedNumber: 30,
+                                keyAnswer: "p = 3, maka 6(3) + 12 = 18 + 12 = 30 piring (cek: 6(3 + 2) = 30)."
+                            }
+                        ]
+                    },
+                    sedang: {
+                        label: "Tingkat Sedang (C2–C4)",
+                        desc: "Sifat distributif & kombinasi penjumlahan aljabar",
+                        questions: [
+                            {
+                                id: "p3_mn_s1",
+                                text: "1) Biaya sewa kostum Tari Piring adalah <b>Rp(4s + 3)</b> ribu per penari. Untuk 5 penari, tuliskan bentuk aljabar total biaya sewa, sederhanakan, lalu hitung nilainya jika s = 6.",
+                                placeholder: "Tuliskan bentuk sederhana dan hasil nilainya...",
+                                hint: "5(4s + 3) = 20s + 15. Hitung 20(6) + 15.",
+                                checkType: "keywords",
+                                expectedKeywords: ["20s+15", "135"],
+                                keyAnswer: "5(4s + 3) = 20s + 15 (ribu rupiah). Untuk s = 6: 20(6) + 15 = 135 ribu rupiah, yaitu Rp135.000."
+                            },
+                            {
+                                id: "p3_mn_s2",
+                                text: "2) Setiap penari memerlukan <b>(5n − 2)</b> lembar kain untuk selendang dan ikat kepala. Tuliskan bentuk aljabar total kain untuk 4 penari dan sederhanakan, lalu hitung nilainya jika n = 3.",
+                                placeholder: "Tuliskan bentuk sederhana dan hasil nilainya...",
+                                hint: "4(5n - 2) = 20n - 8. Hitung 20(3) - 8.",
+                                checkType: "keywords",
+                                expectedKeywords: ["20n-8", "52"],
+                                keyAnswer: "4(5n − 2) = 20n − 8 lembar. Untuk n = 3: 20(3) − 8 = 52 lembar."
+                            },
+                            {
+                                id: "p3_mn_s3",
+                                text: "3) Sederhanakan <b>3(2b + 5) + 4(b − 2)</b>.",
+                                placeholder: "Tuliskan hasil penyederhanaan di sini...",
+                                hint: "6b + 15 + 4b - 8",
+                                checkType: "expr",
+                                expectedExpr: ["10b+7", "7+10b"],
+                                keyAnswer: "3(2b + 5) + 4(b − 2) = 6b + 15 + 4b − 8 = 10b + 7."
+                            }
+                        ]
+                    },
+                    tinggi: {
+                        label: "Tingkat Tinggi (C3–C4)",
+                        desc: "Luas & keliling lantai, koreksi kesalahan, & kreasi soal",
+                        questions: [
+                            {
+                                id: "p3_mn_t1",
+                                text: "1) Lantai pertunjukan Tari Piring berbentuk persegi panjang dengan panjang <b>(4x + 1)</b> meter dan lebar <b>3</b> meter. Tentukan luas dan keliling lantai dalam bentuk aljabar paling sederhana, lalu hitung keduanya jika x = 2.",
+                                placeholder: "Tuliskan bentuk aljabar dan nilai luas serta keliling lantai...",
+                                hint: "Luas = 3(4x + 1); Keliling = 2[(4x + 1) + 3]",
+                                checkType: "keywords",
+                                expectedKeywords: ["12x+3", "8x+8", "27", "24"],
+                                keyAnswer: "Luas = 3(4x + 1) = 12x + 3 m²; keliling = 2[(4x + 1) + 3] = 2(4x + 4) = 8x + 8 m. Untuk x = 2: luas = 12(2) + 3 = 27 m² dan keliling = 8(2) + 8 = 24 m."
+                            },
+                            {
+                                id: "p3_mn_t2",
+                                text: "2) Uda menyatakan <b>2(3m + 5) − 3(m − 1) = 3m + 7</b>. Periksa pernyataan Uda, tunjukkan letak kesalahannya, lalu perbaiki.",
+                                placeholder: "Tuliskan letak kesalahan Uda dan perbaikan yang benar...",
+                                hint: "Perhatikan -3 × (-1) = +3.",
+                                checkType: "keywords",
+                                expectedKeywords: ["3m+13", "+3"],
+                                keyAnswer: "Kesalahan Uda: −3 × (−1) = +3, tetapi Uda menulis −3. Penyelesaian benar: 6m + 10 − 3m + 3 = 3m + 13."
+                            },
+                            {
+                                id: "p3_mn_t3",
+                                text: "3) Susun satu soal cerita tentang Tari Piring yang melibatkan perkalian bentuk aljabar dengan penjumlahan atau pengurangan. Sertakan model, penyelesaian, dan interpretasi hasilnya.",
+                                placeholder: "Tuliskan soal cerita buatan kelompokmu beserta penyelesaian lengkap...",
+                                hint: "Misalkan beberapa rak berisi (2x + 3) piring dikurangi beberapa piring yang pecah.",
+                                checkType: "open",
+                                keyAnswer: "Contoh: Sanggar memiliki 5 rak piring yang masing-masing berisi (2x + 3) piring, lalu 4 piring pecah. Sisa = 5(2x + 3) − 4 = 10x + 15 − 4 = 10x + 11 piring. Jika x = 2, sisa piring = 31 buah."
+                            }
+                        ]
+                    }
+                }
+            }
+        ];
+
+        let state = {
+            activeCultureIdx: 0,
+            activeLevelKey: "rendah",
+            identity: { groupName: "", className: "VII SMP", members: "" },
+            pblNotes: {},
+            answers: {},
+            checked: {},
+            submittedSheets: {}
+        };
+
+        function loadState() {
+            try {
+                const s = localStorage.getItem("elkpd_p3_rev_crt");
+                if (s) state = { ...state, ...JSON.parse(s) };
+            } catch (e) {}
+        }
+
+        function saveState() {
+            try { localStorage.setItem("elkpd_p3_rev_crt", JSON.stringify(state)); } catch (e) {}
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById("toastNotification");
+            document.getElementById("toastMessage").textContent = msg;
+            t.classList.remove("translate-y-20", "opacity-0");
+            setTimeout(() => t.classList.add("translate-y-20", "opacity-0"), 2500);
+        }
+
+        function toggleIdentityModal() {
+            const m = document.getElementById("identityModal");
+            if (m.classList.contains("hidden")) {
+                document.getElementById("inputGroupName").value = state.identity.groupName;
+                document.getElementById("inputClassName").value = state.identity.className;
+                document.getElementById("inputMembers").value = state.identity.members;
+                m.classList.remove("hidden");
+            } else {
+                m.classList.add("hidden");
+            }
+        }
+
+        function saveIdentity() {
+            state.identity.groupName = document.getElementById("inputGroupName").value.trim();
+            state.identity.className = document.getElementById("inputClassName").value.trim();
+            state.identity.members = document.getElementById("inputMembers").value.trim();
+            saveState();
+            updateHeader();
+            toggleIdentityModal();
+            render();
+            showToast("Identitas kelompok disimpan!");
+        }
+
+        function updateHeader() {
+            const el = document.getElementById("headerGroupDisplay");
+            el.textContent = state.identity.groupName ? `${state.identity.groupName} (${state.identity.className})` : "Isi Identitas Kelompok";
+        }
+
+        function switchCulture(idx) {
+            state.activeCultureIdx = idx;
+            saveState();
+            render();
+        }
+
+        function switchLevel(lvl) {
+            state.activeLevelKey = lvl;
+            saveState();
+            render();
+        }
+
+        function updatePbl(key, field, val) {
+            if (!state.pblNotes[key]) state.pblNotes[key] = { diketahui: "", ditanyakan: "" };
+            state.pblNotes[key][field] = val;
+            saveState();
+        }
+
+        function updateAns(qId, val) {
+            state.answers[qId] = val;
+            saveState();
+        }
+
+        function normalizeMath(str) {
+            return str.toLowerCase().replace(/\s+/g, '').replace(/rp/g, '').replace(/\./g, '');
+        }
+
+        function evaluateQuestionLogic(qObj, val) {
+            if (!val) return false;
+            const norm = normalizeMath(val);
+            if (qObj.checkType === "expr") {
+                return qObj.expectedExpr.some(e => normalizeMath(e) === norm);
+            } else if (qObj.checkType === "number") {
+                const m = val.replace(/\./g, '').match(/-?\d+/);
+                return m && parseInt(m[0], 10) === qObj.expectedNumber;
+            } else if (qObj.checkType === "keywords") {
+                return qObj.expectedKeywords.every(k => norm.includes(normalizeMath(k)));
+            } else if (qObj.checkType === "open") {
+                return val.length >= 15;
+            }
+            return false;
+        }
+
+        function checkQuestion(qId) {
+            const inp = document.getElementById(`inp_${qId}`);
+            const val = inp ? inp.value.trim() : (state.answers[qId] || "");
+            state.answers[qId] = val;
+            if (!val) { showToast("Isi jawaban terlebih dahulu!"); return; }
+
+            let qObj = null;
+            culturesData.forEach(c => {
+                Object.values(c.levels).forEach(lvl => {
+                    const f = lvl.questions.find(q => q.id === qId);
+                    if (f) qObj = f;
+                });
+            });
+            if (!qObj) return;
+
+            state.checked[qId] = { isCorrect: evaluateQuestionLogic(qObj, val) };
+            saveState();
+            render();
+        }
+
+        function submitSheet(sheetKey) {
+            if (!state.identity.groupName) {
+                showToast("Mohon isi Identitas Kelompok terlebih dahulu!");
+                toggleIdentityModal();
+                return;
+            }
+            const c = culturesData[state.activeCultureIdx];
+            const lvl = c.levels[state.activeLevelKey];
+
+            lvl.questions.forEach(q => {
+                const inp = document.getElementById(`inp_${q.id}`);
+                if (inp) state.answers[q.id] = inp.value.trim();
+                const ans = state.answers[q.id] || "";
+                state.checked[q.id] = { isCorrect: evaluateQuestionLogic(q, ans) };
+            });
+
+            state.submittedSheets[sheetKey] = {
+                submittedAt: new Date().toLocaleString("id-ID")
+            };
+            saveState();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            render();
+            showToast("Jawaban berhasil disubmit! Mode Presentasi aktif.");
+        }
+
+        function editSheet(sheetKey) {
+            delete state.submittedSheets[sheetKey];
+            saveState();
+            render();
+            showToast("Mode edit aktif kembali.");
+        }
+
+        function resetSheet(sheetKey) {
+            const c = culturesData[state.activeCultureIdx];
+            const lvl = c.levels[state.activeLevelKey];
+            delete state.pblNotes[sheetKey];
+            delete state.submittedSheets[sheetKey];
+            lvl.questions.forEach(q => { delete state.answers[q.id]; delete state.checked[q.id]; });
+            saveState();
+            render();
+            showToast("Lembar kerja direset.");
+        }
+
+        function exportToExcelCSV(sheetKey) {
+            const c = culturesData[state.activeCultureIdx];
+            const lvl = c.levels[state.activeLevelKey];
+            const pbl = state.pblNotes[sheetKey] || { diketahui: "", ditanyakan: "" };
+            const subInfo = state.submittedSheets[sheetKey];
+
+            const esc = (str) => `"${String(str || "").replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`;
+
+            let csvRows = [];
+            csvRows.push([
+                "Pertemuan",
+                "Konteks Budaya",
+                "Tingkat Kesulitan",
+                "Nama Kelompok",
+                "Kelas",
+                "Anggota Kelompok",
+                "Waktu Submit",
+                "Catatan Diketahui",
+                "Catatan Ditanyakan",
+                "Nomor Soal",
+                "Pertanyaan",
+                "Jawaban Kelompok",
+                "Status Evaluasi",
+                "Kunci Jawaban"
+            ].map(esc).join(","));
+
+            lvl.questions.forEach((q, idx) => {
+                const ans = state.answers[q.id] || "(Belum diisi)";
+                const isRight = evaluateQuestionLogic(q, state.answers[q.id] || "");
+                const cleanQ = q.text.replace(/<[^>]*>/g, '');
+                csvRows.push([
+                    "Pertemuan 3",
+                    `${c.topic} (${c.region})`,
+                    lvl.label,
+                    state.identity.groupName || "Belum diisi",
+                    state.identity.className || "-",
+                    state.identity.members || "-",
+                    subInfo ? subInfo.submittedAt : "Draft (Belum Submit)",
+                    pbl.diketahui || "-",
+                    pbl.ditanyakan || "-",
+                    `Soal ${idx + 1}`,
+                    cleanQ,
+                    ans,
+                    isRight ? "Sesuai" : "Perlu Tinjauan",
+                    q.keyAnswer
+                ].map(esc).join(","));
+            });
+
+            const csvContent = "\uFEFF" + csvRows.join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            const safeGroup = (state.identity.groupName || "Kelompok").replace(/[^a-zA-Z0-9]/g, "_");
+            link.setAttribute("href", url);
+            link.setAttribute("download", `Rekap_ELKPD3_${c.id}_${state.activeLevelKey}_${safeGroup}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast("File Rekap Excel (.csv) berhasil diunduh!");
+        }
+
+        function copySummary(sheetKey) {
+            const c = culturesData[state.activeCultureIdx];
+            const lvl = c.levels[state.activeLevelKey];
+            const pbl = state.pblNotes[sheetKey] || { diketahui: "-", ditanyakan: "-" };
+            let txt = `=== HASIL DISKUSI E-LKPD 3 (${c.topic} - ${lvl.label}) ===\nKelompok: ${state.identity.groupName || "-"} (${state.identity.className})\nAnggota: ${state.identity.members || "-"}\nDiketahui: ${pbl.diketahui || "-"}\nDitanyakan: ${pbl.ditanyakan || "-"}\n\n`;
+            lvl.questions.forEach(q => {
+                const cleanQ = q.text.replace(/<[^>]*>/g, '');
+                txt += `${cleanQ}\nJawaban: ${state.answers[q.id] || "(Belum diisi)"}\n\n`;
+            });
+
+            const ta = document.createElement("textarea");
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast("Hasil diskusi disalin ke clipboard!");
+        }
+
+        function render() {
+            updateHeader();
+            const cGrid = document.getElementById("cultureTabsGrid");
+            cGrid.innerHTML = culturesData.map((c, idx) => {
+                const active = idx === state.activeCultureIdx;
+                return `
+                    <button onclick="switchCulture(${idx})" class="text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3 ${
+                        active ? 'bg-white border-purple-600 shadow-md ring-2 ring-purple-600/10' : 'bg-white/80 border-slate-200 hover:border-purple-300'
+                    }">
+                        <span class="text-2xl bg-slate-100 p-2.5 rounded-xl">${c.icon}</span>
+                        <div class="min-w-0">
+                            <span class="text-xs font-extrabold uppercase tracking-wider ${active ? 'text-purple-700' : 'text-slate-500'}">${c.code}</span>
+                            <p class="font-bold text-slate-900 text-sm truncate">Seni: ${c.topic}</p>
+                            <p class="text-xs text-slate-500 truncate">${c.region}</p>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+
+            const c = culturesData[state.activeCultureIdx];
+            const levelOrder = ["rendah", "sedang", "tinggi"];
+            const lGrid = document.getElementById("levelTabsGrid");
+            lGrid.innerHTML = levelOrder.map(lKey => {
+                const lvlObj = c.levels[lKey];
+                const active = lKey === state.activeLevelKey;
+                const isSub = Boolean(state.submittedSheets[`${c.id}_${lKey}`]);
+                return `
+                    <button onclick="switchLevel('${lKey}')" class="text-left p-3.5 rounded-xl border-2 transition-all ${
+                        active ? 'bg-purple-900 text-white border-purple-900 shadow-md' : 'bg-white text-slate-800 border-slate-200 hover:border-purple-300'
+                    }">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-extrabold uppercase tracking-wider ${active ? 'text-amber-300' : 'text-purple-700'}">${lvlObj.label}</span>
+                            ${isSub ? '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500 text-white">Terkirim</span>' : (active ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-amber-300"></i>' : '')}
+                        </div>
+                        <p class="text-xs mt-1 ${active ? 'text-purple-100' : 'text-slate-500'}">${lvlObj.desc}</p>
+                    </button>
+                `;
+            }).join("");
+
+            const activeLvl = c.levels[state.activeLevelKey];
+            const sheetKey = `${c.id}_${state.activeLevelKey}`;
+            const pbl = state.pblNotes[sheetKey] || { diketahui: "", ditanyakan: "" };
+            const submittedInfo = state.submittedSheets[sheetKey];
+
+            // TAMPILAN MODE PRESENTASI SETELAH SUBMIT
+            if (submittedInfo) {
+                document.getElementById("workspaceArea").innerHTML = `
+                    <div class="bg-white rounded-2xl shadow-lg border-2 border-purple-600 overflow-hidden">
+                        <div class="bg-gradient-to-r from-purple-950 to-indigo-900 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="text-3xl bg-white/10 p-3 rounded-2xl">${c.icon}</div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-400 text-slate-950 flex items-center gap-1">
+                                            <i data-lucide="presentation" class="w-3.5 h-3.5"></i> MODE PRESENTASI KELOMPOK
+                                        </span>
+                                        <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-400 text-slate-950">${c.topic}</span>
+                                        <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-purple-700 text-white">${activeLvl.label}</span>
+                                    </div>
+                                    <h3 class="text-lg sm:text-xl font-extrabold mt-1.5">${state.identity.groupName || "Kelompok"} (${state.identity.className})</h3>
+                                    <p class="text-xs text-purple-200 mt-0.5">Anggota: ${state.identity.members || "-"} • Disubmit: ${submittedInfo.submittedAt}</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="editSheet('${sheetKey}')" class="text-xs font-semibold text-white flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-3.5 py-2 rounded-xl border border-white/20">
+                                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit Jawaban
+                                </button>
+                                <button onclick="exportToExcelCSV('${sheetKey}')" class="text-xs font-bold text-slate-950 flex items-center gap-1.5 bg-emerald-400 hover:bg-emerald-300 px-3.5 py-2 rounded-xl shadow">
+                                    <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Unduh Excel (.csv)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-5 sm:p-6 space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-purple-50/60 p-4 rounded-2xl border border-purple-100">
+                                <div>
+                                    <span class="text-xs font-extrabold uppercase text-purple-900 block mb-1">Hal yang Diketahui:</span>
+                                    <p class="text-sm sm:text-base text-slate-800 whitespace-pre-line font-medium">${pbl.diketahui || "-"}</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-extrabold uppercase text-purple-900 block mb-1">Hal yang Ditanyakan:</span>
+                                    <p class="text-sm sm:text-base text-slate-800 whitespace-pre-line font-medium">${pbl.ditanyakan || "-"}</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <h4 class="font-extrabold text-slate-900 text-base sm:text-lg border-b border-slate-200 pb-2 flex items-center gap-2">
+                                    <i data-lucide="monitor-play" class="w-5 h-5 text-purple-600"></i> Hasil Penyelesaian Diskusi Kelompok:
+                                </h4>
+                                ${activeLvl.questions.map(q => {
+                                    const ans = state.answers[q.id] || "(Tidak dijawab)";
+                                    return `
+                                        <div class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50/50 space-y-3">
+                                            <p class="font-semibold text-slate-800 text-sm sm:text-base">${q.text}</p>
+                                            <div class="bg-white p-4 rounded-xl border border-purple-200 shadow-sm">
+                                                <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600 block mb-1">Jawaban Kelompok:</span>
+                                                <p class="text-base sm:text-lg font-bold text-slate-900 whitespace-pre-line">${ans}</p>
+                                            </div>
+                                            <details class="text-xs text-slate-600">
+                                                <summary class="cursor-pointer font-semibold text-purple-700 hover:underline">Lihat Kunci Jawaban & Pembahasan Guru</summary>
+                                                <div class="mt-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs sm:text-sm">
+                                                    ${q.keyAnswer}
+                                                </div>
+                                            </details>
+                                        </div>
+                                    `;
+                                }).join("")}
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                                <button onclick="copySummary('${sheetKey}')" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold flex items-center gap-2">
+                                    <i data-lucide="copy" class="w-4 h-4"></i> Salin Teks Hasil Diskusi
+                                </button>
+                                <button onclick="exportToExcelCSV('${sheetKey}')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center gap-2 shadow-sm">
+                                    <i data-lucide="download" class="w-4 h-4"></i> Simpan Rekap Jawaban ke Excel (.csv)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            // TAMPILAN MODE PENGERJAAN KELOMPOK
+            document.getElementById("workspaceArea").innerHTML = `
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-900 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="text-3xl bg-white/10 p-3 rounded-2xl">${c.icon}</div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-400 text-slate-950">${c.topic}</span>
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-purple-700 text-white">${activeLvl.label}</span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-bold mt-1">${c.region}</h3>
+                            </div>
+                        </div>
+                        <button onclick="resetSheet('${sheetKey}')" class="self-start sm:self-center text-xs text-slate-300 hover:text-white flex items-center gap-1.5 bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Lembar
+                        </button>
+                    </div>
+
+                    <div class="p-5 sm:p-6 space-y-6">
+                        <div class="bg-purple-50/70 border border-purple-100 rounded-2xl p-4 flex items-start gap-3">
+                            <div class="p-2 bg-purple-100 text-purple-700 rounded-xl shrink-0"><i data-lucide="landmark" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-purple-900">Konteks Budaya (Culturally Responsive Teaching)</h4>
+                                <p class="text-sm text-slate-700 mt-1">${c.culturalNote}</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Catatan Diketahui (PBL):</label>
+                                <textarea onchange="updatePbl('${sheetKey}', 'diketahui', this.value)" rows="2" placeholder="Tuliskan informasi yang diketahui dari soal..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm">${pbl.diketahui}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Catatan Ditanyakan (PBL):</label>
+                                <textarea onchange="updatePbl('${sheetKey}', 'ditanyakan', this.value)" rows="2" placeholder="Tuliskan hal yang ditanyakan pada soal..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm">${pbl.ditanyakan}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-slate-800 text-base border-b border-slate-200 pb-2">Soal & Penyelesaian (${activeLvl.label}):</h4>
+                            ${activeLvl.questions.map(q => {
+                                const ans = state.answers[q.id] || "";
+                                const chk = state.checked[q.id];
+                                return `
+                                    <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white shadow-sm space-y-3">
+                                        <p class="font-medium text-slate-900 text-sm sm:text-base leading-relaxed">${q.text}</p>
+                                        <div class="flex flex-col sm:flex-row gap-2.5">
+                                            <textarea id="inp_${q.id}" rows="2" onchange="updateAns('${q.id}', this.value)" placeholder="${q.placeholder}" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium">${ans}</textarea>
+                                            <button onclick="checkQuestion('${q.id}')" class="px-4 py-2.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 text-sm font-semibold flex items-center justify-center gap-1.5 shrink-0 self-start">
+                                                <i data-lucide="check-circle" class="w-4 h-4"></i> Cek Jawaban
+                                            </button>
+                                        </div>
+                                        <details class="text-xs text-slate-500">
+                                            <summary class="cursor-pointer hover:text-purple-600 font-medium">💡 Butuh petunjuk (Scaffolding)?</summary>
+                                            <p class="mt-1.5 p-2.5 bg-slate-50 rounded-lg border border-slate-200 text-slate-600">${q.hint}</p>
+                                        </details>
+                                        ${chk ? `
+                                            <div class="p-3.5 rounded-xl border text-sm ${chk.isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'}">
+                                                <p class="font-bold mb-1">${chk.isCorrect ? '✓ Bagus! Jawabanmu sudah sesuai.' : '📌 Cek kembali jawabanmu atau bandingkan dengan pembahasan:'}</p>
+                                                <p class="text-xs sm:text-sm">${q.keyAnswer}</p>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <button onclick="exportToExcelCSV('${sheetKey}')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-emerald-600 text-emerald-700 hover:bg-emerald-50 text-sm font-semibold flex items-center justify-center gap-2">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Unduh Rekap Excel (.csv)
+                            </button>
+                            <button onclick="submitSheet('${sheetKey}')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-md">
+                                <i data-lucide="presentation" class="w-4 h-4"></i> Submit & Tampilkan untuk Presentasi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        window.onload = function() { loadState(); render(); };
+    </script>
+</body>
+</html>
